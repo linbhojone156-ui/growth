@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102B4E">
+<meta name="description" content="大学生个人成长管理助手：专业训练、英语学习、考研规划与每日复盘。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>成长手册 · 个人成长管理</title>
+<style>
+:root{--navy:#102b4e;--blue:#1d4773;--blue2:#2f6698;--ink:#17283d;--muted:#738397;--bg:#f3f6fa;--line:#e5ebf2;--white:#fff;--pale:#eaf1f8;--green:#287b65}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);padding-bottom:86px}
+header{background:linear-gradient(145deg,#102b4e,#214d79);color:white;padding:22px 20px 24px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:2px;opacity:.8}.date{font-size:12px;opacity:.75}
+h1{font-size:25px;margin:18px 0 6px;font-weight:650}.sub{font-size:13px;opacity:.78}
+.quote{margin-top:18px;padding:12px 14px;border:1px solid #ffffff30;background:#ffffff12;border-radius:13px;font-size:13px;line-height:1.6}
+main{max-width:680px;margin:auto;padding:16px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}.section-head h2{font-size:17px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 4px 14px #102b4e08}.metric{font-size:25px;font-weight:700;color:var(--navy);margin:7px 0 3px}.small{font-size:12px;color:var(--muted)}.card-title{font-size:13px;color:#516276}.progress{height:6px;background:#e9eef4;border-radius:9px;overflow:hidden;margin-top:11px}.bar{height:100%;background:linear-gradient(90deg,#315f8c,#6e9fc4);border-radius:9px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px}.task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #eef1f5}.task:last-child{border:0;padding-bottom:0}.task input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue)}.task label{font-size:13px;line-height:1.5;flex:1}.task.done label{text-decoration:line-through;color:#91a0b0}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:var(--pale);color:var(--blue);white-space:nowrap}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:13px;background:#fbfcfe;color:var(--ink);outline:none}textarea{min-height:78px;resize:vertical}
+button{border:0;border-radius:11px;background:var(--navy);color:white;padding:11px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}button.secondary{background:var(--pale);color:var(--blue)}button.ghost{background:transparent;color:var(--blue);padding:7px}
+.row{display:flex;gap:8px}.row>*{min-width:0}.row input{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:#7c8a9b;padding:6px 8px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:var(--navy);font-weight:700}.nav b{font-size:19px;font-weight:500}
+.page{display:none}.page.active{display:block}.muted{color:var(--muted)}.empty{font-size:12px;color:var(--muted);padding:12px 0}.streak{display:flex;align-items:center;gap:9px}.dot{width:9px;height:9px;border-radius:50%;background:#b8c8d8}.dot.on{background:var(--green)}
+footer{text-align:center;color:#9aa7b5;font-size:10px;padding:18px}
+@media(min-width:560px){main{padding:20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">GROWTH JOURNAL</div><div class="date" id="today"></div></div>
+ <h1>把成长，变成每天的行动。</h1>
+ <div class="sub">大学生个人成长管理助手 · 稳步积累，持续进步</div>
+ <div class="quote">“真正的进步，不是某一天突然变得优秀，而是每天都比昨天更进一步。”</div>
+</header>
+<main>
+ <section class="page active" id="home">
+  <div class="section-head"><h2>今日概览</h2><span class="hint">从今天的一小步开始</span></div>
+  <div class="grid">
+   <div class="card"><div class="card-title">今日完成</div><div class="metric" id="doneCount">0/5</div><div class="small">项训练任务</div><div class="progress"><div class="bar" id="todayBar" style="width:0%"></div></div></div>
+   <div class="card"><div class="card-title">累计打卡</div><div class="metric" id="streakCount">0</div><div class="small">次任务完成记录</div></div>
+   <div class="card"><div class="card-title">本周专业训练</div><div class="metric" id="proCount">0</div><div class="small">项已完成</div></div>
+   <div class="card"><div class="card-title">本周英语训练</div><div class="metric" id="engCount">0</div><div class="small">项已完成</div></div>
+  </div>
+  <div class="section-head"><h2>今日训练清单</h2><span class="hint">可按实际情况勾选</span></div>
+  <div class="panel" id="todayTasks"></div>
+  <div class="section-head"><h2>成长方向</h2></div>
+  <div class="grid">
+   <div class="card"><div class="card-title">🎙 播音主持</div><div class="small">即兴表达 · 镜头表现 · 新闻播读</div></div>
+   <div class="card"><div class="card-title">🌐 英语能力</div><div class="small">词汇语法 · 四级 · 英文主持</div></div>
+   <div class="card"><div class="card-title">🎓 考研规划</div><div class="small">专业理论 · 院校信息 · 复试表达</div></div>
+   <div class="card"><div class="card-title">📚 知识积累</div><div class="small">阅读 · 时事 · 观点素材库</div></div>
+  </div>
+ </section>
+ <section class="page" id="tasks">
+  <div class="section-head"><h2>训练计划</h2><span class="hint">默认每日建议，可自行调整</span></div>
+  <div class="panel"><div class="small">今日任务完成情况</div><div class="metric" id="taskSummary">0 / 5</div><div class="progress"><div class="bar" id="taskBar" style="width:0%"></div></div></div>
+  <div class="panel" id="allTasks"></div>
+  <div class="panel"><b style="font-size:14px">添加自己的任务</b><div class="row" style="margin-top:10px"><input id="newTask" type="text" placeholder="例如：练习英文自我介绍"><button onclick="addTask()">添加</button></div></div>
+ </section>
+ <section class="page" id="review">
+  <div class="section-head"><h2>每日复盘</h2><span class="hint">写下真实进步</span></div>
+  <div class="panel">
+   <label class="small">今天最满意的一件事</label><textarea id="good" placeholder="例如：完成了2分钟即兴表达……"></textarea>
+   <label class="small">今天遇到的困难</label><textarea id="hard" placeholder="例如：观点展开不够充分……" style="margin-top:10px"></textarea>
+   <label class="small">明天最重要的一步</label><textarea id="next" placeholder="例如：复习10个英语单词并录制口语……" style="margin-top:10px"></textarea>
+   <button style="margin-top:12px;width:100%" onclick="saveReview()">保存今日复盘</button><div id="reviewMsg" class="small" style="margin-top:8px"></div>
+  </div>
+  <div class="section-head"><h2>最近复盘</h2></div><div id="reviewHistory" class="panel"></div>
+ </section>
+ <section class="page" id="resources">
+  <div class="section-head"><h2>成长资料库</h2><span class="hint">把积累变成自己的素材</span></div>
+  <div class="panel"><b style="font-size:14px">素材记录</b><p class="small">记录好句、热点观点、英语表达或专业知识。</p><input id="resourceTitle" type="text" placeholder="标题 / 关键词"><textarea id="resourceBody" placeholder="写下你的内容……" style="margin-top:8px"></textarea><button style="margin-top:9px" onclick="addResource()">保存素材</button></div>
+  <div id="resourceList"></div>
+ </section>
+ <section class="page" id="settings">
+  <div class="section-head"><h2>我的成长设置</h2></div>
+  <div class="panel"><b style="font-size:14px">当前长期目标</b><p class="small" style="line-height:1.8">提升播音主持综合能力；强化英语基础并通过大学英语四级；逐步准备中国传媒大学研究生考试。</p></div>
+  <div class="panel"><b style="font-size:14px">数据管理</b><p class="small">数据保存在当前手机浏览器本地。清除浏览器数据可能导致记录丢失。</p><button class="secondary" onclick="exportData()">导出我的成长记录</button> <button class="secondary" onclick="resetData()">重置本地数据</button></div>
+  <div class="panel"><b style="font-size:14px">安装到手机桌面</b><p class="small" style="line-height:1.8">将本应用部署到支持 HTTPS 的网站后，用安卓 Chrome 打开网址，点击右上角菜单，选择“添加到主屏幕”或“安装应用”。</p></div>
+ </section>
+ <footer>GROWTH JOURNAL · 每天积累，长期成长</footer>
+</main>
+<nav class="nav">
+ <button class="active" data-page="home"><b>⌂</b>首页</button>
+ <button data-page="tasks"><b>✓</b>训练</button>
+ <button data-page="review"><b>✎</b>复盘</button>
+ <button data-page="resources"><b>▤</b>资料库</button>
+ <button data-page="settings"><b>⚙</b>设置</button>
+</nav>
+<script>
+const defaultTasks=[
+ {id:1,name:"即兴表达：围绕一个话题练习2分钟",cat:"专业"},
+ {id:2,name:"新闻播读：选一则新闻录音并回听",cat:"专业"},
+ {id:3,name:"英语：复习词汇并完成10分钟口语",cat:"英语"},
+ {id:4,name:"知识积累：阅读一篇文章并提炼观点",cat:"积累"},
+ {id:5,name:"镜头训练：录制1分钟表达视频",cat:"专业"}
+];
+const key="growthJournalV1";
+let data=JSON.parse(localStorage.getItem(key)||"{}");
+data.tasks ||= defaultTasks; data.checked ||= {}; data.reviews ||= {}; data.resources ||= [];
+const dateKey=()=>new Date().toLocaleDateString("en-CA");
+const today=dateKey();
+document.getElementById("today").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function renderTasks(target){
+ const box=document.getElementById(target);box.innerHTML="";
+ data.tasks.forEach(t=>{
+  const done=!!(data.checked[today]||{})[t.id];
+  const el=document.createElement("div");el.className="task"+(done?" done":"");
+  el.innerHTML=`<input type="checkbox" ${done?"checked":""} aria-label="完成任务"><label></label><span class="tag"></span>`;
+  el.querySelector("label").textContent=t.name;el.querySelector(".tag").textContent=t.cat;
+  el.querySelector("input").onchange=e=>{data.checked[today] ||= {};data.checked[today][t.id]=e.target.checked;save()};
+  box.appendChild(el);
+ });
+}
+function render(){
+ renderTasks("todayTasks");renderTasks("allTasks");
+ const done=Object.values(data.checked[today]||{}).filter(Boolean).length,total=data.tasks.length;
+ document.getElementById("doneCount").textContent=done+"/"+total;
+ document.getElementById("taskSummary").textContent=done+" / "+total;
+ document.getElementById("todayBar").style.width=(total?done/total*100:0)+"%";
+ document.getElementById("taskBar").style.width=(total?done/total*100:0)+"%";
+ document.getElementById("streakCount").textContent=Object.values(data.checked).reduce((n,v)=>n+Object.values(v).filter(Boolean).length,0);
+ const week=Object.entries(data.checked).filter(([d])=>{let diff=(new Date(today)-new Date(d))/86400000;return diff>=0&&diff<7});
+ document.getElementById("proCount").textContent=week.reduce((n,[d,v])=>n+data.tasks.filter(t=>t.cat==="专业"&&v[t.id]).length,0);
+ document.getElementById("engCount").textContent=week.reduce((n,[d,v])=>n+data.tasks.filter(t=>t.cat==="英语"&&v[t.id]).length,0);
+ const r=data.reviews[today]||{};["good","hard","next"].forEach(id=>{if(document.activeElement.id!==id)document.getElementById(id).value=r[id]||""});
+ const hist=document.getElementById("reviewHistory");hist.innerHTML="";
+ Object.keys(data.reviews).sort().reverse().slice(0,5).forEach(d=>{const r=data.reviews[d];const el=document.createElement("div");el.style.cssText="padding:9px 0;border-bottom:1px solid #edf1f5;font-size:12px;line-height:1.7";el.innerHTML=`<b>${d}</b><br>`;el.append(document.createTextNode("进步："+(r.good||"—")+"；下一步："+(r.next||"—")));hist.append(el)});
+ if(!hist.children.length)hist.textContent="还没有复盘记录。完成今天的训练后，写下你的收获吧。";
+ const list=document.getElementById("resourceList");list.innerHTML="";
+ data.resources.slice().reverse().forEach(r=>{const el=document.createElement("div");el.className="panel";const h=document.createElement("b");h.style.fontSize="14px";h.textContent=r.title;const p=document.createElement("p");p.className="small";p.style.whiteSpace="pre-wrap";p.textContent=r.body;el.append(h,p);list.append(el)});
+}
+function addTask(){const input=document.getElementById("newTask"),v=input.value.trim();if(!v)return;data.tasks.push({id:Date.now(),name:v,cat:"自定义"});input.value="";save()}
+function saveReview(){data.reviews[today]={good:good.value,hard:hard.value,next:next.value};save();reviewMsg.textContent="已保存。持续复盘，你会看见自己的变化。"}
+function addResource(){const title=resourceTitle.value.trim(),body=resourceBody.value.trim();if(!title&&!body)return;data.resources.push({title:title||"未命名素材",body});resourceTitle.value="";resourceBody.value="";save()}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="我的成长记录.json";a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm("确定重置本地成长记录吗？此操作无法撤销。")){localStorage.removeItem(key);location.reload()}}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active")});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
